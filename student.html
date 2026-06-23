@@ -1,0 +1,116 @@
+<h2 class="feedback-title">🎓 Student Feedback Form</h2>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+<!-- WRAPPER (IMPORTANT FIX FOR ALIGNMENT) -->
+<div class="form-wrapper">
+
+<form id="feedbackForm">
+
+    <div class="field">
+        <label for="name">Student Name</label>
+        <input type="text" id="name" placeholder="Enter Student Name" required>
+    </div>
+
+    <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter Email Address" required>
+    </div>
+
+    <div class="field">
+        <label for="department">Department</label>
+        <select id="department" required>
+            <option value="">Select Department</option>
+            <option>BCA</option>
+            <option>BSc</option>
+            <option>BCom</option>
+            <option>MCA</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="year">Year</label>
+        <select id="year" required>
+            <option value="">Select Year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="rating">Faculty Rating</label>
+        <select id="rating" required>
+            <option value="">Select Rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Good</option>
+            <option value="3">⭐⭐⭐ Average</option>
+            <option value="2">⭐⭐ Poor</option>
+            <option value="1">⭐ Very Poor</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="reason">Reason</label>
+        <select id="reason" required>
+            <option value="">Select Reason</option>
+            <option>Faculty Teaching</option>
+            <option>Infrastructure</option>
+            <option>Library</option>
+            <option>Laboratory</option>
+            <option>Placements</option>
+            <option>Overall Experience</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="message">Suggestions</label>
+        <textarea id="message" placeholder="Write your suggestions..." required></textarea>
+    </div>
+
+    <button type="submit">Submit Feedback</button>
+
+</form>
+
+</div>
+
+<p id="successMsg" style="text-align:center;color:green;font-weight:bold;"></p>
+
+<script>
+
+function logout(){
+    localStorage.removeItem("studentLoggedIn");
+    window.location.href="login.html";
+}
+
+document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const feedback = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        department: document.getElementById("department").value,
+        year: document.getElementById("year").value,
+        rating: document.getElementById("rating").value,
+        reason: document.getElementById("reason").value,
+        message: document.getElementById("message").value
+    };
+
+    const res = await fetch("/feedback", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(feedback)
+    });
+
+    const data = await res.json();
+
+    document.getElementById("successMsg").innerText =
+        "✅ Feedback Submitted Successfully";
+
+    document.getElementById("feedbackForm").reset();
+});
+
+</script>

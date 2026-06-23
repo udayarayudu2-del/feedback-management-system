@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Feedback System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 🔒 LOGIN PROTECTION -->
+    <script>
+        if (localStorage.getItem("loggedIn") !== "true") {
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- 🟢 SIDEBAR -->
+    <div class="sidebar">
+        <h2>📊 Feedback App</h2>
+
+        <ul>
+            <li onclick="showDashboard()">🏠 Dashboard</li>
+            <li onclick="showFeedbacks()">📝 All Feedbacks</li>
+        </ul>
+    </div>
+
+    <!-- 🟢 MAIN -->
+    <div class="main">
+
+        <!-- Logout Button -->
+        <button class="logout-btn" onclick="logout()">
+            🚪 Logout
+        </button>
+
+        <h1>Admin Dashboard</h1>
+
+        <script>
+            function logout() {
+                localStorage.removeItem("loggedIn");
+                window.location.href = "login.html";
+            }
+
+            function showDashboard() {
+                document.getElementById("dashboardSection").style.display = "block";
+                document.getElementById("feedbackSection").style.display = "none";
+            }
+
+            function showFeedbacks() {
+                document.getElementById("dashboardSection").style.display = "none";
+                document.getElementById("feedbackSection").style.display = "block";
+            }
+        </script>
+
+        <!-- 🟢 DASHBOARD -->
+        <div id="dashboardSection">
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>Total Feedbacks</h3>
+                    <p id="totalCount">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Average Rating</h3>
+                    <p><span id="avgRating">0</span> ⭐</p>
+                </div>
+
+            </div>
+
+            <!-- 📊 CHARTS -->
+            <div class="charts-container">
+
+                <div class="chart-box">
+                    <h3>Rating Distribution</h3>
+                    <canvas id="ratingChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Reason Analytics</h3>
+                    <canvas id="reasonChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 🟢 FEEDBACK LIST -->
+        <div id="feedbackSection" style="display:none;">
+
+            <h2>All Feedbacks</h2>
+            <div id="feedbackList"></div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="register-page">
+
+<h2>Student Register</h2>
+
+<form id="registerForm" onsubmit="register(event)">
+
+    <input id="u" type="text" placeholder="Username" required>
+    <input id="p" type="password" placeholder="Password" required>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<p>
+    Already have an account?
+    <a href="studentLogin.html">Login</a>
+</p>
+
+<script>
+async function register(e){
+    e.preventDefault();
+
+    const username = document.getElementById("u").value;
+    const password = document.getElementById("p").value;
+
+    try {
+        const res = await fetch("/student/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                username,
+                password
+            })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+            alert("Registered successfully!");
+            window.location.href = "studentLogin.html";
+        } else {
+            alert(data.message || "Registration failed");
+        }
+
+    } catch (err) {
+        console.log("Error:", err);
+        alert("Server not responding");
+    }
+}
+</script>
+
+</body>
+</html>
